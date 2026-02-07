@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Babe 🌹</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+      overflow: hidden;
+      text-align: center;
+      color: #b3003b;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      padding: 40px 20px;
+    }
+
+    h1, h2, p {
+      margin: 15px 0;
+    }
+
+    button {
+      padding: 12px 25px;
+      margin: 10px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      background: #ff4d6d;
+      color: white;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    img {
+      max-width: 280px;
+      margin-top: 20px;
+      border-radius: 20px;
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    /* Falling animation */
+    .fall {
+      position: fixed;
+      top: -10%;
+      font-size: 24px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FIRST SCREEN -->
+  <div class="container" id="start">
+    <h1>Hey babe 💕</h1>
+    <h2>Want a surprise? 🌹</h2>
+    <p><i>Please say yes 🥺</i></p>
+    <button onclick="yesClick()">Yes ❤️</button>
+    <button onclick="noClick()">No 💔</button>
+  </div>
+
+  <!-- NO SCREEN -->
+  <div class="container hidden" id="noScreen">
+    <h1>Why did you say no? 😢💔</h1>
+    <p>You broke my tiny heart...</p>
+    <button onclick="goBack()">Go Back 🥺</button>
+  </div>
+
+  <!-- YES SCREEN -->
+  <div class="container hidden" id="yesScreen">
+    <h1>Heyyy my prettiest babe 🌹</h1>
+    <p>Happy Rose Day ❤️</p>
+    <p>
+      I wish we were together so we could celebrate it side by side.<br>
+      I hate this distance so much.<br>
+      I miss youuuuu a lottt 🥺💔
+    </p>
+    <p>
+      You are my favorite person, my comfort, my happiness,<br>
+      and the most beautiful part of my life 💖
+    </p>
+
+    <h2>Here are the roses for you 🌹🌹🌹</h2>
+
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Cat holding flowers">
+
+    <br><br>
+    <button onclick="giftClick()">🎁 Gift 1</button>
+  </div>
+
+  <!-- GIFT SCREEN -->
+  <div class="container hidden" id="giftScreen">
+    <h1>For You, My Love 💕</h1>
+    <p>
+      Every rose reminds me of you 🌹<br>
+      Soft, beautiful, and impossible not to love.
+    </p>
+    <p>
+      No matter how far we are,<br>
+      my heart always finds its way back to you ❤️
+    </p>
+    <p>
+      I choose you today, tomorrow, and every day after.
+    </p>
+
+    <div class="footer">
+      Forever Yours ❤️
+    </div>
+  </div>
+
+  <script>
+    function yesClick() {
+      hideAll();
+      document.getElementById("yesScreen").classList.remove("hidden");
+    }
+
+    function noClick() {
+      hideAll();
+      document.getElementById("noScreen").classList.remove("hidden");
+    }
+
+    function goBack() {
+      hideAll();
+      document.getElementById("start").classList.remove("hidden");
+    }
+
+    function giftClick() {
+      hideAll();
+      document.getElementById("giftScreen").classList.remove("hidden");
+    }
+
+    function hideAll() {
+      document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+    }
+
+    // Falling hearts & roses
+    const symbols = ["❤️", "🌹"];
+    setInterval(() => {
+      const fall = document.createElement("div");
+      fall.className = "fall";
+      fall.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+      fall.style.left = Math.random() * 100 + "vw";
+      fall.style.animationDuration = (3 + Math.random() * 5) + "s";
+      document.body.appendChild(fall);
+
+      setTimeout(() => fall.remove(), 8000);
+    }, 300);
+  </script>
+
+</body>
+</html>
